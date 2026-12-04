@@ -13,7 +13,8 @@
     "doctor": "npm run doctor --workspace @barry/agent",
     "build": "npm run build --workspace @barry/web",
     "typecheck": "npm run typecheck --workspaces --if-present",
-    "deploy": "npm run build && npm run deploy --workspace @barry/api"
+    "deploy": "npm run build && npm run deploy --workspace @barry/api",
+    "gen:image": "node scripts/gen-image.mjs"
   },
   "engines": {
     "node": ">=22"
