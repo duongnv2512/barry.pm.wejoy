@@ -3,7 +3,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 const placeholder = () => import('@/views/PlaceholderView.vue')
 
 export const router = createRouter({
-  history: createWebHistory(),
+  history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
     { path: '/', component: () => import('@/views/OverviewView.vue'), meta: { title: 'Tổng quan' } },
     { path: '/du-an', component: placeholder, meta: { title: 'Dự án', phase: 2 } },
