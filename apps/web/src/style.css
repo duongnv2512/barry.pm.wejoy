@@ -1,1 +1,185 @@
-@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap');
+@import 'tailwindcss';
+
+/* Dark mode is class-based so the toggle can override the system setting. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ───────────── Semantic tokens (light) ───────────── */
+:root {
+  color-scheme: light;
+
+  --bg: #f4f6f8;            /* app background: cool paper */
+  --surface: #ffffff;       /* panels, inputs */
+  --surface-2: #eef1f4;     /* hover rows, subtle fills */
+  --border: #dde2e8;
+  --border-strong: #c3cad3;
+
+  --fg: #1a1f2c;            /* ink */
+  --fg-muted: #535c6b;      /* secondary text, 7:1 on surface */
+  --fg-subtle: #6b7482;     /* hints, 4.6:1 on surface */
+
+  --primary: #0f766e;       /* deep teal: actions, focus */
+  --primary-hover: #115e59;
+  --primary-fg: #ffffff;
+  --primary-soft: #e0f2ef;
+  --primary-soft-fg: #0b5d56;
+
+  --accent: #d97706;        /* coin amber: needs attention */
+  --accent-soft: #fdf1dc;
+  --accent-soft-fg: #8a4b05;
+
+  --success: #15803d;
+  --success-soft: #e3f4e8;
+  --success-soft-fg: #166534;
+  --danger: #c2261d;
+  --danger-hover: #a51f17;
+  --danger-soft: #fbe6e4;
+  --danger-soft-fg: #9b1c14;
+  --info: #2563c9;
+  --info-soft: #e4edfb;
+  --info-soft-fg: #1d4f9f;
+
+  --ring: #0f766e;
+  --overlay: rgb(26 31 44 / 0.45);
+  --shadow-pop: 0 8px 24px rgb(26 31 44 / 0.12), 0 1px 2px rgb(26 31 44 / 0.08);
+}
+
+/* ───────────── Semantic tokens (dark) ───────────── */
+.dark {
+  color-scheme: dark;
+
+  --bg: #131722;
+  --surface: #1a1f2c;
+  --surface-2: #222838;
+  --border: #2c3344;
+  --border-strong: #3d4559;
+
+  --fg: #e8ebf1;
+  --fg-muted: #a7afbe;
+  --fg-subtle: #8c95a6;
+
+  --primary: #2fb3a6;
+  --primary-hover: #4cc6b9;
+  --primary-fg: #0b1d1b;
+  --primary-soft: #143532;
+  --primary-soft-fg: #7fdcd1;
+
+  --accent: #f0a23b;
+  --accent-soft: #3a2a12;
+  --accent-soft-fg: #f6c57e;
+
+  --success: #3fbf6e;
+  --success-soft: #15321f;
+  --success-soft-fg: #86dfa5;
+  --danger: #f06a5f;
+  --danger-hover: #f48a81;
+  --danger-soft: #3b1b1a;
+  --danger-soft-fg: #f6a39c;
+  --info: #6b9cf0;
+  --info-soft: #18263f;
+  --info-soft-fg: #a9c5f7;
+
+  --ring: #4cc6b9;
+  --overlay: rgb(5 7 12 / 0.6);
+  --shadow-pop: 0 8px 24px rgb(0 0 0 / 0.4), 0 0 0 1px var(--border);
+}
+
+/* Expose tokens as Tailwind utilities: bg-surface, text-fg-muted, border-border… */
+@theme inline {
+  --font-sans: 'Be Vietnam Pro', ui-sans-serif, system-ui, sans-serif;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-fg: var(--primary-fg);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-soft-fg: var(--primary-soft-fg);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-soft-fg: var(--accent-soft-fg);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-success-soft-fg: var(--success-soft-fg);
+  --color-danger: var(--danger);
+  --color-danger-hover: var(--danger-hover);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-soft-fg: var(--danger-soft-fg);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-info-soft-fg: var(--info-soft-fg);
+  --color-ring: var(--ring);
+  --color-overlay: var(--overlay);
+
+  --shadow-pop: var(--shadow-pop);
+
+  /* Radius hierarchy: controls < panels < dialogs */
+  --radius-control: 6px;
+  --radius-panel: 10px;
+  --radius-dialog: 14px;
+
+  /* Type scale (dense dashboard) */
+  --text-2xs: 0.75rem;
+  --text-2xs--line-height: 1rem;
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.125rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.375rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5rem;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.75rem;
+  --text-xl: 1.5rem;
+  --text-xl--line-height: 2rem;
+  --text-2xl: 2rem;
+  --text-2xl--line-height: 2.5rem;
+
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--fg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+  }
+  /* One visible focus style everywhere. */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--primary-soft);
+    color: var(--primary-soft-fg);
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Theme switch fades colors only, never layout. */
+html.theme-transition,
+html.theme-transition * {
+  transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), color 180ms var(--ease-out) !important;
+}
