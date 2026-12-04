@@ -1,0 +1,25 @@
+{
+  "name": "barry-pm",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:web": "npm run dev --workspace @barry/web",
+    "dev:api": "npm run dev --workspace @barry/api",
+    "agent": "npm run start --workspace @barry/agent",
+    "doctor": "npm run doctor --workspace @barry/agent",
+    "build": "npm run build --workspace @barry/web",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "deploy": "npm run build && npm run deploy --workspace @barry/api"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "workerd@1.20261201.1": true
+  }
+}

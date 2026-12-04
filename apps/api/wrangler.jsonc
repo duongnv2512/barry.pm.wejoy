@@ -1,0 +1,18 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "barry-pm",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // One Worker serves the Vue SPA and /api.
+  "assets": {
+    "directory": "../web/dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "observability": { "enabled": true }
+  // Added in Phase 0 once `wrangler login` is done:
+  // "d1_databases": [{ "binding": "DB", "database_name": "barry-pm", "database_id": "<id>", "migrations_dir": "migrations" }],
+  // "r2_buckets": [{ "binding": "FILES", "bucket_name": "barry-pm-files" }]
+}
